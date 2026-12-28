@@ -142,7 +142,7 @@ export function Beneficios({ filtro, setFiltro, perfil, setPerfil, resgates, res
           <p>
             {filtro.resgatados && !total
               ? "Você ainda não marcou nenhum benefício. Use o botão “Já resgatei” nos cards."
-              : "Nenhum benefício aqui. Confira a grafia ou limpe os filtros."}
+              : "Não achei nenhum benefício. Confira a grafia ou limpe os filtros."}
           </p>
           <button
             type="button"

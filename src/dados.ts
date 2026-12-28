@@ -152,25 +152,25 @@ export type IdBeneficio = (typeof beneficios)[number]["id"];
 export const site: { titulo: string; tituloUm: string; frase: string; destaque: IdBeneficio; fileira: IdBeneficio[]; aviso: string } = {
   titulo: "Sua matrícula vale até {total} benefícios.",
   tituloUm: "Por enquanto, você pode pegar {total} benefício.",
-  frase: "São ferramentas, cursos e hospedagem para quem estuda programação. Responda abaixo para ver o que serve para você.",
+  frase: "Tem ferramenta, curso e hospedagem para quem estuda programação. Diga sua idade e seu curso para ver o que dá para pegar.",
   destaque: "student-pack",
   fileira: ["jetbrains", "copilot", "heroku", "datadog", "frontend-masters", "figma"],
   aviso: "Regras conferidas em dezembro de 2026. Confirme na página oficial antes de resgatar."
 };
 
 export const comecar: PassoInicial<IdBeneficio>[] = [
-  { titulo: "Separe o comprovante de matrícula", texto: "Serve carteirinha, grade, histórico ou declaração, desde que tenha data." },
+  { titulo: "Separe o comprovante de matrícula", texto: "Vale carteirinha, grade, histórico ou declaração. Só precisa ter data." },
   { titulo: "Peça o GitHub Student Developer Pack", texto: "É ele que libera a maior parte dos benefícios.", beneficio: "student-pack", ajuda: "Como ter o Pack aprovado" },
   { titulo: "Pegue a licença JetBrains", texto: "São editores completos para a linguagem que você escolher.", beneficio: "jetbrains" },
   { titulo: "Entre no AWS Student Rewards", texto: "Só se você tem 18 anos ou mais e está no ensino superior.", beneficio: "aws-student-rewards" },
-  { titulo: "Ative o resto só quando for usar", texto: "Muitos prazos são curtos. Deixe para ativar quando chegar nesse passo da trilha." }
+  { titulo: "Ative o resto só quando for usar", texto: "Muitos prazos são curtos e costumam contar a partir da ativação. Espere chegar no passo da trilha." }
 ];
 
 /* Aparece no lugar da lista acima para quem faz curso livre, que não dá direito ao Pack. */
 export const comecarCursoLivre: PassoInicial<IdBeneficio>[] = [
   { titulo: "Veja se a sua escola participa do GitHub Campus Program", texto: "Curso livre e bootcamp só dão direito ao Pack quando a escola participa.", link: "https://education.github.com/schools" },
   { titulo: "Entre no AWS Educate", texto: "Tem cursos e laboratórios de nuvem e pede só um e-mail.", beneficio: "aws-educate" },
-  { titulo: "Use as trilhas como roteiro", texto: "A ordem de estudo vale do mesmo jeito, só que sem os benefícios de cada passo." }
+  { titulo: "Use as trilhas como roteiro", texto: "Dá para estudar na mesma ordem, mesmo sem os benefícios." }
 ];
 
 /* As duas perguntas do topo. */
@@ -192,12 +192,12 @@ export const perguntas: { idade: string; idades: { id: IdIdade; nome: string }[]
 /* Tirado da documentação do GitHub: as duas páginas citadas em "links". */
 export const ajudaPack = {
   titulo: "Como ter o Pack aprovado",
-  intro: "O GitHub confere a sua matrícula antes de liberar. Estes cuidados evitam as recusas mais comuns.",
+  intro: "O GitHub confere sua matrícula antes de liberar o Pack. Com estes cuidados, você evita as recusas mais comuns.",
   antes: [
     "Use a sua conta pessoal do GitHub, e só uma. Ter duas contas atrapalha o pedido.",
     "Se a escola dá e-mail acadêmico, adicione e confirme esse e-mail na conta antes de pedir. Escreva em minúsculas e sem o sinal de\u00a0+.",
     "Tire uma foto nítida da carteirinha, da grade, do histórico ou da declaração de matrícula.",
-    "Confira se a foto mostra pelo menos uma data, provando que você estuda lá agora."
+    "Confira se aparece pelo menos uma data na foto. É ela que mostra que você estuda lá agora."
   ],
   tituloRecusa: "Foi recusado? Veja o motivo",
   recusas: [
@@ -218,7 +218,7 @@ export const ajudaPack = {
 export const escolhaTrilha = {
   inicio: "Comece por aqui",
   areas: "Depois, escolha uma área",
-  duvida: "Não sabe qual escolher? Vá de Front-end: o resultado aparece rápido, e a base ajuda em Mobile e em parte do Back-end.",
+  duvida: "Na dúvida, vá de Front-end. Você vê o resultado rápido, e a base serve para Mobile e para parte do Back-end.",
 };
 
 export const trilhas: Trilha<IdBeneficio>[] = [
@@ -336,8 +336,8 @@ export const trilhas: Trilha<IdBeneficio>[] = [
 export const compartilhar = {
   titulo: "Página completa!",
   texto: "Você concluiu todos os passos da trilha {trilha}. Que tal mostrar no LinkedIn?",
-  ajuda: "O LinkedIn abre com o texto pronto para você revisar. Para a imagem aparecer, baixe e anexe ao post.",
-  post: "Completei a trilha {trilha} do MochilaDev! Resgatei os benefícios de estudante e concluí os {total} passos."
+  ajuda: "O texto já vai pronto para o LinkedIn, e você revisa antes de postar. A imagem você baixa e anexa.",
+  post: "Completei a trilha {trilha} do MochilaDev! Foram {total} passos, usando os benefícios que a matrícula libera para estudantes."
 };
 
 export const apis: Api[] = [
@@ -357,11 +357,11 @@ export const apis: Api[] = [
 /* Página "Sobre", aberta pelo ícone de informação no topo. */
 export const sobre = {
   titulo: "Sobre o MochilaDev",
-  resumo: "O MochilaDev reúne os benefícios gratuitos que uma matrícula libera para quem estuda programação e traz trilhas de estudo para aproveitar. O visual é o de um álbum de figurinhas: cada benefício resgatado é uma figurinha colada.",
+  resumo: "O MochilaDev junta os benefícios gratuitos que a matrícula libera para quem estuda programação e traz trilhas de estudo para usar esses benefícios. O visual vem dos álbuns de figurinhas: resgatou, colou.",
   repositorio: "https://github.com/vsalescode/mochiladev",
   motivo: [
-    "Os benefícios para estudantes existem, mas cada empresa tem a sua página, a sua regra e o seu prazo, e quase tudo está em inglês. Quem está começando a programar nem sempre sabe que tem direito. Eu quis juntar tudo em um lugar só, em português.",
-    "Só uma lista não resolvia. Ganhar 3 meses de um curso ajuda pouco se a pessoa não sabe o que estudar, e o prazo corre do mesmo jeito. Por isso o site tem trilhas, que ligam os benefícios a passos de estudo, e conta os dias que faltam nos que têm prazo para acabar."
+    "Os benefícios para estudantes ficam espalhados. Cada empresa tem sua página, sua regra e seu prazo, quase sempre em inglês, e quem está começando nem sempre sabe que tem direito. Eu quis juntar tudo em português, num lugar só.",
+    "Só que uma lista não bastava. Três meses de curso grátis ajudam pouco quando você não sabe por onde começar, e o prazo corre do mesmo jeito. Por isso fiz as trilhas, que colocam os benefícios em ordem de estudo, e a contagem dos dias que faltam para cada prazo acabar."
   ],
   comoFoiFeito: [
     { termo: "Site", texto: "React 19 com TypeScript e Vite. Tudo vira um único arquivo HTML, que abre até sem servidor." },

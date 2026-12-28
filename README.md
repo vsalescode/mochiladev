@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/vsalescode/mochiladev/actions/workflows/ci.yml/badge.svg)](https://github.com/vsalescode/mochiladev/actions/workflows/ci.yml)
 
-Site que mostra os benefícios gratuitos que uma matrícula libera para quem estuda programação e sugere trilhas de estudo para aproveitar. A maior parte vem do [GitHub Student Developer Pack](https://education.github.com/pack).
+Site que mostra os benefícios gratuitos que uma matrícula libera para quem estuda programação e sugere trilhas de estudo para usar esses benefícios. A maior parte vem do [GitHub Student Developer Pack](https://education.github.com/pack).
 
 São 87 benefícios em português, com o que é, o que você ganha, quem pode e o link para resgatar. Você responde sua idade e seu curso, e a lista fica só com o que serve para você.
 
