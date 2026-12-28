@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ajudaPack, apis, comecar, comecarCursoLivre, trilhas } from "./dados";
+import { ajudaPack, apis, comecar, comecarCursoLivre, sobre, trilhas } from "./dados";
 import { figurinhas } from "./figurinhas";
 
 const repetidos = (lista: string[]) => lista.filter((item, i) => lista.indexOf(item) !== i);
@@ -15,8 +15,9 @@ describe("dados", () => {
 
   it("usa só links https", () => {
     const passos = [...comecar, ...comecarCursoLivre].flatMap((p) => p.link ?? []);
+    const doAutor = [...sobre.autor.projetos, ...sobre.autor.contato].map((l) => l.link);
     const beneficios = figurinhas.flatMap((f) => [f.link, ...(f.regras ? [f.regras] : [])]);
-    const links = [...beneficios, ...apis.map((a) => a.link), ...passos, ...Object.values(ajudaPack.links)];
+    const links = [...beneficios, ...apis.map((a) => a.link), ...passos, ...Object.values(ajudaPack.links), sobre.repositorio, ...doAutor];
     expect(links.filter((l) => new URL(l).protocol !== "https:")).toEqual([]);
   });
 

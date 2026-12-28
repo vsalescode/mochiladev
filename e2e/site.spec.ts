@@ -73,6 +73,24 @@ for (const final of ["#%", "#beneficio-%E0%A4", `#${ATAQUE}`]) {
   });
 }
 
+test("a página Sobre abre pelo ícone e volta para o site", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Sobre o MochilaDev" }).click();
+  await expect(page.locator("#t-sobre")).toBeFocused();
+  await expect(page).toHaveTitle("Sobre o MochilaDev");
+  await expect(page.locator("#beneficios")).toBeHidden();
+  await page.getByRole("navigation").getByRole("link", { name: "Trilhas" }).click();
+  await expect(page.locator("#trilhas")).toBeInViewport();
+  await expect(page.locator("#sobre")).toBeHidden();
+  await page.goBack();
+  await expect(page.locator("#t-sobre")).toBeVisible();
+  await page.goBack();
+  await expect(page.locator("#inicio")).toBeInViewport();
+  await page.goto("/#sobre");
+  await page.reload();
+  await expect(page.locator("#t-sobre")).toBeVisible();
+});
+
 test("não cria rolagem horizontal no celular", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/");
@@ -80,4 +98,7 @@ test("não cria rolagem horizontal no celular", async ({ page }) => {
     await page.locator(`#aba-${aba}`).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   }
+  await page.getByRole("link", { name: "Sobre o MochilaDev" }).click();
+  await expect(page.locator("#t-sobre")).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });

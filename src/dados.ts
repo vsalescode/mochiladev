@@ -353,3 +353,35 @@ export const apis: Api[] = [
   { nome: "Open Trivia DB", entrega: "Perguntas", ideia: "Quiz", link: "https://opentdb.com" },
   { nome: "JSONPlaceholder", entrega: "Dados falsos", ideia: "CRUD de estudo", link: "https://jsonplaceholder.typicode.com" }
 ];
+
+/* Página "Sobre", aberta pelo ícone de informação no topo. */
+export const sobre = {
+  titulo: "Sobre o MochilaDev",
+  resumo: "O MochilaDev reúne os benefícios gratuitos que uma matrícula libera para quem estuda programação e traz trilhas de estudo para aproveitar. O visual é o de um álbum de figurinhas: cada benefício resgatado é uma figurinha colada.",
+  repositorio: "https://github.com/vsalescode/mochiladev",
+  motivo: [
+    "Os benefícios para estudantes existem, mas cada empresa tem a sua página, a sua regra e o seu prazo, e quase tudo está em inglês. Quem está começando a programar nem sempre sabe que tem direito. Eu quis juntar tudo em um lugar só, em português.",
+    "Só uma lista não resolvia. Ganhar 3 meses de um curso ajuda pouco se a pessoa não sabe o que estudar, e o prazo corre do mesmo jeito. Por isso o site tem trilhas, que ligam os benefícios a passos de estudo, e conta os dias que faltam nos que têm prazo para acabar."
+  ],
+  comoFoiFeito: [
+    { termo: "Site", texto: "React 19 com TypeScript e Vite. Tudo vira um único arquivo HTML, que abre até sem servidor." },
+    { termo: "Dados", texto: "Vêm da página do GitHub Student Developer Pack e das páginas oficiais de cada programa. As regras foram conferidas em dezembro de 2026." },
+    { termo: "Privacidade", texto: "Não tem conta, login nem banco de dados. Suas respostas, seus resgates e seu progresso ficam só no seu navegador." },
+    { termo: "Testes", texto: "Vitest para os dados e os prazos, e Playwright para usar o site em um navegador de verdade. O GitHub Actions roda tudo a cada mudança." }
+  ],
+  autor: {
+    nome: "João Victor Sales da Silva",
+    papel: "Desenvolvedor full stack: Java, Spring Boot, Node.js, React, TypeScript e PostgreSQL",
+    bio: "Comecei a programar em 2020, como freelancer. De março a agosto de 2026 fui estagiário de desenvolvimento de software e IA na Hiwis, uma consultoria. Hoje estudo Engenharia de Software na UNINTER, moro em Pacatuba, no Ceará, e sigo com projetos próprios.",
+    projetos: [
+      { nome: "Prumo", link: "https://prumodeps.pages.dev", texto: "Mostra quais dependências de um projeto estão desatualizadas, vulneráveis ou perto do fim de suporte." },
+      { nome: "Mini ERP", link: "https://github.com/vsalescode/mini-erp", texto: "API de estoque e vendas em Spring Boot, com saldo que nunca fica negativo." },
+      { nome: "Integra ERP", link: "https://github.com/vsalescode/integra-erp", texto: "Recebe pedidos de lojas virtuais e entrega ao Mini ERP." }
+    ],
+    contato: [
+      { nome: "GitHub", link: "https://github.com/vsalescode" },
+      { nome: "LinkedIn", link: "https://www.linkedin.com/in/vsalescode" },
+      { nome: "Portfólio", link: "https://vsalescode.pages.dev" }
+    ]
+  }
+};

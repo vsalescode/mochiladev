@@ -2,8 +2,10 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import { flushSync } from "react-dom";
 import { AjudaPack } from "./componentes/AjudaPack";
 import { Apis } from "./componentes/Apis";
+import { Barra } from "./componentes/Barra";
 import { Beneficios, SEM_FILTRO, type Filtro } from "./componentes/Beneficios";
 import { Comecar } from "./componentes/Comecar";
+import { Sobre } from "./componentes/Sobre";
 import { Topo } from "./componentes/Topo";
 import { Trilhas } from "./componentes/Trilhas";
 import { site } from "./dados";
@@ -18,6 +20,8 @@ const ABAS = [
   { id: "apis", nome: "APIs públicas" },
 ] as const;
 
+const SOBRE = "sobre";
+
 type IdAba = (typeof ABAS)[number]["id"];
 
 /** Aba que um endereço (#...) abre, ou undefined se ele aponta para fora das abas. */
@@ -30,11 +34,18 @@ function filtroDoCard(id: string): Filtro {
   return { ...SEM_FILTRO, aberto: figurinhas.find((f) => `beneficio-${f.id}` === id)?.id };
 }
 
+const TITULO = document.title;
+
 /** Sem decodificar: os ids não têm acento, e um endereço malformado (#%) daria erro. */
 const lerEndereco = () => location.hash.slice(1);
 
 /** Rola até a parte da página que o endereço indica. */
 function rolarAte(id: string, behavior: ScrollBehavior) {
+  if (id === SOBRE || !id) {
+    scrollTo({ top: 0, behavior });
+    if (id) document.getElementById("t-sobre")?.focus({ preventScroll: true });
+    return;
+  }
   const alvo = document.getElementById(ABAS.some((a) => a.id === id) ? "album" : id);
   alvo?.scrollIntoView({ block: "start", behavior });
   if (id.startsWith("beneficio-")) alvo?.focus({ preventScroll: true });
@@ -49,11 +60,24 @@ export function App() {
   const [perfil, setPerfil] = usePerfil();
   const [resgates, setResgates] = useResgates();
   const abaAtual = useRef(aba);
+  const [noSobre, setNoSobre] = useState(() => lerEndereco() === SOBRE);
+  const noSobreAtual = useRef(noSobre);
   const botoes = useRef<(HTMLButtonElement | null)[]>([]);
   const pilula = useRef<HTMLSpanElement>(null);
 
   function ir(id: string) {
     const nova = abaDoEndereco(id);
+    if ((id === SOBRE) !== noSobreAtual.current) {
+      noSobreAtual.current = id === SOBRE;
+      if (nova) abaAtual.current = nova;
+      const trocar = () => {
+        setNoSobre(id === SOBRE);
+        if (nova) setAba(nova);
+        if (id.startsWith("beneficio-")) setFiltro(filtroDoCard(id));
+      };
+      virarPagina(id === SOBRE ? "frente" : "volta", false, trocar, () => rolarAte(id, "instant"));
+      return;
+    }
     if (!nova || (nova === abaAtual.current && dentroDoAlbum())) {
       if (id.startsWith("beneficio-")) flushSync(() => setFiltro(filtroDoCard(id)));
       rolarAte(id, "auto");
@@ -85,6 +109,10 @@ export function App() {
     addEventListener("popstate", aoVoltar);
     return () => removeEventListener("popstate", aoVoltar);
   }, []);
+
+  useEffect(() => {
+    document.title = noSobre ? "Sobre o MochilaDev" : TITULO;
+  }, [noSobre]);
 
   // A marca da aba ativa desliza de um botão para o outro.
   useLayoutEffect(() => {
@@ -118,11 +146,14 @@ export function App() {
 
   return (
     <div onClick={aoClicar}>
-      <a className="pular" href="#album">
+      <a className="pular" href={noSobre ? "#sobre" : "#album"}>
         Pular para o conteúdo
       </a>
-      <Topo perfil={perfil} setPerfil={setPerfil} />
-      <main>
+      <header>
+        <Barra noSobre={noSobre} />
+      </header>
+      <main hidden={noSobre}>
+        <Topo perfil={perfil} setPerfil={setPerfil} />
         <Comecar perfil={perfil} />
         <AjudaPack />
         <section className="album" id="album" aria-label="Benefícios, trilhas e APIs">
@@ -165,6 +196,7 @@ export function App() {
           </div>
         </section>
       </main>
+      <Sobre aberta={noSobre} />
       <footer className="rodape">
         <p className="marca">MochilaDev</p>
         <p>{site.aviso}</p>

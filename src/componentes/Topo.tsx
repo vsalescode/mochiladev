@@ -23,19 +23,7 @@ export function Topo({ perfil, setPerfil }: Props) {
   const total = totalDoPerfil(perfil);
   const [antes, depois] = (total === 1 ? site.tituloUm : site.titulo).split("{total}");
   return (
-    <header className="topo">
-      <div className="barra">
-        <a className="marca" href="#inicio">
-          MochilaDev
-        </a>
-        <nav aria-label="Principal">
-          <a href="#comecar">Por onde começar</a>
-          <a href="#beneficios">Benefícios</a>
-          <a href="#trilhas">Trilhas</a>
-          <a href="#apis">APIs públicas</a>
-        </nav>
-      </div>
-
+    <div className="topo">
       <div className="abertura" id="inicio">
         <div className="abertura-texto">
           <h1>
@@ -100,6 +88,6 @@ export function Topo({ perfil, setPerfil }: Props) {
           </li>
         ))}
       </ul>
-    </header>
+    </div>
   );
 }
