@@ -6,6 +6,8 @@ Site que mostra os benefícios gratuitos que uma matrícula libera para quem est
 
 São 87 benefícios em português, com o que é, o que você ganha, quem pode e o link para resgatar. Você responde sua idade e seu curso, e a lista fica só com o que serve para você.
 
+Veja no ar em **https://mochiladev.pages.dev**.
+
 ![Demonstração: o número de benefícios muda com a idade e o curso, um benefício é marcado como resgatado e uma trilha é iniciada](docs/img/demo.gif)
 
 <details>

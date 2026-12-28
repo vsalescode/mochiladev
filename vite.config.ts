@@ -3,7 +3,7 @@ import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from "vite
 import { viteSingleFile } from "vite-plugin-singlefile";
 
 const TITULO = "MochilaDev: benefícios gratuitos para quem estuda programação";
-const DESCRICAO = "Veja o que a sua matrícula libera de graça e siga uma trilha de estudo para usar cada benefício.";
+const DESCRICAO = "Veja o que a sua matrícula libera de graça pela sua idade e curso, saiba quando cada prazo acaba e siga uma trilha de estudo para usar os benefícios.";
 
 /**
  * Tags que montam a prévia do link no WhatsApp e no LinkedIn. Elas exigem o endereço completo da
