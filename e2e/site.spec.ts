@@ -50,6 +50,7 @@ test("trilha completa libera o texto do LinkedIn", async ({ page }) => {
   await expect(post).toContainText("Terminei um roteiro de estudos: Front-end.");
   await expect(post).toContainText("- Site no ar");
   await expect(post).toContainText("Estudei por conta própria");
+  await expect(post).toContainText(/um site gratuito\. http\S+\s+#programacao #estudantes #github$/);
 });
 
 test("funciona sem acesso ao armazenamento do navegador", async ({ page }) => {

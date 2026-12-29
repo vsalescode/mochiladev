@@ -24,7 +24,7 @@ export function TrilhaCompleta({ nome, arquivo, passos, rolar }: Props) {
   const [aviso, setAviso] = useState("Copiar texto");
 
   const preencher = (t: string) => t.replace("{trilha}", nome).replace("{resultados}", passos.map((p) => `- ${p.resultado}`).join("\n"));
-  const post = preencher(compartilhar.post) + enderecoDoSite();
+  const post = preencher(compartilhar.post).replace("{site}", enderecoDoSite());
 
   useEffect(() => {
     const ids = new Set(passos.flatMap((p) => p.beneficios));
