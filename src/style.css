@@ -302,7 +302,7 @@ dt { font-weight: 750; }
 .completa canvas { width: 100%; max-width: 30rem; height: auto; }
 .completa h3 { font-size: clamp(2rem, 3.6vw, 3rem); font-weight: 900; }
 .completa p { margin-top: .75rem; max-width: 55ch; }
-.completa blockquote { margin: 1.25rem 0; padding: 1rem 1.125rem; border: 1px solid rgb(255 255 255 / .45); max-width: 55ch; }
+.completa blockquote { white-space: pre-line; margin: 1.25rem 0; padding: 1rem 1.125rem; border: 1px solid rgb(255 255 255 / .45); max-width: 55ch; }
 .completa .nota { color: var(--faixa-suave); }
 
 /* ---------- APIs e rodapé ---------- */

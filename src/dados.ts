@@ -331,13 +331,14 @@ export const trilhas: Trilha<IdBeneficio>[] = [
   }
 ];
 
-/* {trilha} e {total} são trocados pelo nome da trilha e pela quantidade de passos concluídos.
+/* {trilha} e {resultados} são trocados pelo nome da trilha e pelo resultado de cada passo concluído.
+   O post deixa claro que a pessoa estudou por conta própria: o site não dá curso nem certificado.
    O endereço do site entra sozinho no fim do post quando ele estiver publicado. */
 export const compartilhar = {
   titulo: "Página completa!",
   texto: "Você concluiu todos os passos da trilha {trilha}. Que tal mostrar no LinkedIn?",
   ajuda: "O texto já vai pronto para o LinkedIn, e você revisa antes de postar. A imagem você baixa e anexa.",
-  post: "Completei a trilha {trilha} do MochilaDev! Foram {total} passos, usando os benefícios que a matrícula libera para estudantes."
+  post: "Terminei um roteiro de estudos: {trilha}.\n\nO resultado de cada passo:\n{resultados}\n\nEstudei por conta própria, com benefícios que a matrícula libera para estudantes. Quem reúne esses benefícios e sugere a ordem dos passos é o MochilaDev, um site gratuito."
 };
 
 export const apis: Api[] = [

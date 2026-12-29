@@ -46,7 +46,10 @@ test("trilha completa libera o texto do LinkedIn", async ({ page }) => {
   await page.goto("/#trilhas");
   await page.locator("[data-trilha=front-end]").click();
   for (const passo of await page.locator(".passos .concluir input").all()) await passo.check();
-  await expect(page.locator(".completa")).toContainText("Completei a trilha Front-end");
+  const post = page.locator(".completa blockquote");
+  await expect(post).toContainText("Terminei um roteiro de estudos: Front-end.");
+  await expect(post).toContainText("- Site no ar");
+  await expect(post).toContainText("Estudei por conta própria");
 });
 
 test("funciona sem acesso ao armazenamento do navegador", async ({ page }) => {

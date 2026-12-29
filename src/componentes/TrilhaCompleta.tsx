@@ -23,7 +23,7 @@ export function TrilhaCompleta({ nome, arquivo, passos, rolar }: Props) {
   const caixa = useRef<HTMLElement>(null);
   const [aviso, setAviso] = useState("Copiar texto");
 
-  const preencher = (t: string) => t.replace("{trilha}", nome).replace("{total}", String(passos.length));
+  const preencher = (t: string) => t.replace("{trilha}", nome).replace("{resultados}", passos.map((p) => `- ${p.resultado}`).join("\n"));
   const post = preencher(compartilhar.post) + enderecoDoSite();
 
   useEffect(() => {

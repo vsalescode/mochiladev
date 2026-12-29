@@ -25,8 +25,9 @@ export async function desenharAlbum(tela: HTMLCanvasElement, nome: string, figur
   while (c.measureText(nome).width > 1060) c.font = fonte((corpo -= 4));
   c.fillText(nome, 70, 178);
   c.font = fonte(44);
-  c.fillText("Trilha completa", 70, 244);
-  c.fillText("MochilaDev", 70, 1140);
+  c.fillText("Roteiro de estudos concluído", 70, 244);
+  c.font = fonte(34);
+  c.fillText("Benefícios reunidos no MochilaDev", 70, 1140);
 
   const area = { x: 70, y: 296, w: 1060, h: 770 };
   const vao = 22;
