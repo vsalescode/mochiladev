@@ -21,6 +21,11 @@ describe("dados", () => {
     expect(links.filter((l) => new URL(l).protocol !== "https:")).toEqual([]);
   });
 
+  it("leva cada API a um guia que existe", () => {
+    const guias = Object.keys(import.meta.glob("../projetos/*.md")).map((caminho) => caminho.replace("../projetos/", "")).filter((nome) => nome !== "README.md");
+    expect(apis.map((a) => a.guia).sort()).toEqual(guias.sort());
+  });
+
   it("não repete trilha nem passo dentro da trilha", () => {
     expect(repetidos(trilhas.map((t) => t.id))).toEqual([]);
     for (const t of trilhas) expect(repetidos(t.passos.map((p) => p.id))).toEqual([]);

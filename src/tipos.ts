@@ -86,5 +86,7 @@ export interface Api {
   nome: string;
   entrega: string;
   ideia: string;
+  /** Arquivo do passo a passo, dentro da pasta projetos/. */
+  guia: string;
   link: string;
 }

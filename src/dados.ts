@@ -341,17 +341,17 @@ export const compartilhar = {
 };
 
 export const apis: Api[] = [
-  { nome: "ViaCEP", entrega: "Endereço pelo CEP", ideia: "Formulário que preenche o endereço", link: "https://viacep.com.br" },
-  { nome: "BrasilAPI", entrega: "CEP, CNPJ, bancos, feriados e FIPE", ideia: "Consulta de preço de carro", link: "https://brasilapi.com.br" },
-  { nome: "IBGE", entrega: "Estados, municípios e estatísticas", ideia: "Painel da cidade", link: "https://servicodados.ibge.gov.br/api/docs" },
-  { nome: "Open-Meteo", entrega: "Previsão do tempo, para uso não comercial", ideia: "App de clima", link: "https://open-meteo.com" },
-  { nome: "Frankfurter", entrega: "Câmbio", ideia: "Conversor de moedas", link: "https://frankfurter.dev" },
-  { nome: "Open Library", entrega: "Livros", ideia: "Estante de leituras", link: "https://openlibrary.org/developers/api" },
-  { nome: "PokéAPI", entrega: "Pokémon", ideia: "Pokédex", link: "https://pokeapi.co" },
-  { nome: "Rick and Morty", entrega: "Personagens e episódios", ideia: "Galeria com filtros", link: "https://rickandmortyapi.com" },
-  { nome: "Dog CEO", entrega: "Fotos de cachorros", ideia: "Seu primeiro fetch", link: "https://dog.ceo/dog-api" },
-  { nome: "Open Trivia DB", entrega: "Perguntas", ideia: "Quiz", link: "https://opentdb.com" },
-  { nome: "JSONPlaceholder", entrega: "Dados falsos", ideia: "CRUD de estudo", link: "https://jsonplaceholder.typicode.com" }
+  { nome: "ViaCEP", entrega: "Endereço pelo CEP", ideia: "Formulário que preenche o endereço", guia: "viacep.md", link: "https://viacep.com.br" },
+  { nome: "BrasilAPI", entrega: "CEP, CNPJ, bancos, feriados e FIPE", ideia: "Quantos dias faltam para o próximo feriado", guia: "brasilapi.md", link: "https://brasilapi.com.br" },
+  { nome: "IBGE", entrega: "Estados, municípios e estatísticas", ideia: "Painel da cidade", guia: "ibge.md", link: "https://servicodados.ibge.gov.br/api/docs" },
+  { nome: "Open-Meteo", entrega: "Previsão do tempo, para uso não comercial", ideia: "App de clima", guia: "open-meteo.md", link: "https://open-meteo.com" },
+  { nome: "Frankfurter", entrega: "Câmbio", ideia: "Conversor de moedas", guia: "frankfurter.md", link: "https://frankfurter.dev" },
+  { nome: "Open Library", entrega: "Livros", ideia: "Estante de leituras", guia: "open-library.md", link: "https://openlibrary.org/developers/api" },
+  { nome: "PokéAPI", entrega: "Pokémon", ideia: "Pokédex", guia: "pokeapi.md", link: "https://pokeapi.co" },
+  { nome: "Rick and Morty", entrega: "Personagens e episódios", ideia: "Galeria com filtros", guia: "rick-and-morty.md", link: "https://rickandmortyapi.com" },
+  { nome: "Dog CEO", entrega: "Fotos de cachorros", ideia: "Seu primeiro fetch", guia: "dog-ceo.md", link: "https://dog.ceo/dog-api" },
+  { nome: "Open Trivia DB", entrega: "Perguntas", ideia: "Quiz", guia: "open-trivia.md", link: "https://opentdb.com" },
+  { nome: "JSONPlaceholder", entrega: "Dados falsos", ideia: "CRUD de estudo", guia: "jsonplaceholder.md", link: "https://jsonplaceholder.typicode.com" }
 ];
 
 /* Página "Sobre", aberta pelo ícone de informação no topo. */

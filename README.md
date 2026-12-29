@@ -35,7 +35,7 @@ Veja no ar em **https://mochiladev.pages.dev**.
 - Seguir uma das 8 trilhas: Primeiro passo, Front-end, Back-end (com 7 linguagens), Dados, Nuvem, DevOps, Mobile e Internet das coisas
 - Compartilhar no LinkedIn quando terminar uma trilha, com uma imagem gerada na hora
 - Ver o que enviar para o Pack ser aprovado e o que fazer se o pedido for recusado
-- Escolher entre 11 APIs públicas para praticar
+- Escolher entre 11 APIs públicas e fazer um projeto com cada uma, seguindo os [guias passo a passo](projetos/README.md)
 
 O site não tem login nem servidor. As respostas, os resgates e o progresso ficam salvos no navegador da pessoa.
 
@@ -68,8 +68,9 @@ src/
   componentes/    partes da tela
   *.test.ts       testes dos dados, do perfil e dos prazos
 e2e/              testes no navegador
+projetos/         guias passo a passo dos 11 projetos com APIs
 public/capa.png   imagem de prévia do link
-docs/img/         imagens deste README
+docs/img/         imagens deste README e dos guias
 ```
 
 ## Como rodar localmente
